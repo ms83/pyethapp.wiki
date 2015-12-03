@@ -34,6 +34,8 @@ It is possible to load custom genesis allocation in pyethapp. Genesis format is 
 }
 ```
 
+## How to load custom genesis
+
 There are 3 ways to load custom genesis in pyethapp:
 
 1. Save genesis json as a file (e.g `mygenesis.json`) and use `-c` and `eth.genesis`:
@@ -43,7 +45,7 @@ There are 3 ways to load custom genesis in pyethapp:
 
     ```
 
-2. Pass genesis json as a string:
+2. Pass genesis json as a string using `-c` and `eth.genesis` argument:
     ```console
     $ pyethapp -c eth.genesis='{"nonce":"0x0000000000000042","difficulty":"0x400000000","mixhash":"0x0000000000000000000000000000000000000000000000000000000000000000","coinbase":"0x0000000000000000000000000000000000000000","timestamp":"0x00","parentHash":"0x0000000000000000000000000000000000000000000000000000000000000000","extraData":"0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa","gasLimit":"0x1388","alloc":{"3282791d6fd713f1e94f4bfd565eaa78b3a0599d":{"balance":"1337000000000000000000"},"17961d633bcf20a7b029a7d94b7df4da2ec5427f":{"balance":"229427000000000000000"}}}' run
 
@@ -53,6 +55,11 @@ There are 3 ways to load custom genesis in pyethapp:
 
     ```console
     $ pyethapp -C myconfig.yaml run 
+    ```
+or
+
+    ```console
+    $ pyethapp --Config myconfig.yaml run 
     ```
  
     `myconfig.yaml` might look like:
